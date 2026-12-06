@@ -1,10 +1,29 @@
+/* === Шрифт Garamond (общий) === */
+@font-face {
+  font-family: 'Garamond';
+  src: url('https://raw.githubusercontent.com/NaviLesAnd/ENS/7ce1bc267293868d0b3d6ef21ee9adf835237f9e/Garamond%20-%20Garamond%20-%20Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* === Шрифт Sjz (только мысли) === */
+@font-face {
+  font-family: 'Sjz';
+  src: url('https://raw.githubusercontent.com/NaviLesAnd/ENS/7ce1bc267293868d0b3d6ef21ee9adf835237f9e/Sjz.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { height: 100%; }
 
 body {
   background: #0a0a0c;
   color: #b8b3ab;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Garamond', 'Times New Roman', serif;
+  font-style: normal;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -56,12 +75,21 @@ body::after {
   background: rgba(10,10,12,0.55);
   padding: 1.2rem 1.4rem;
   border-radius: 4px;
+  font-family: 'Garamond', 'Times New Roman', serif;
+  font-style: normal;
 }
 
 #text.fade-out { opacity: 0; }
 #text.fade-in { opacity: 1; }
 
 #text strong { font-weight: bold; color: #d8cdb8; }
+
+/* === Мысли персонажа (только шрифт Sjz, без курсива) === */
+#text .thought {
+  font-family: 'Sjz', 'Garamond', serif;
+  font-style: normal;
+  color: #d8cdb8;
+}
 
 #menuBtn {
   position: fixed;
@@ -138,7 +166,8 @@ body::after {
   justify-content: center;
   align-items: center;
   z-index: 1;
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Garamond', 'Times New Roman', serif;
+  font-style: normal;
   font-size: 100vh;
   line-height: 1;
   color: #2a2018;
@@ -150,7 +179,8 @@ body::after {
 .title-word {
   position: relative;
   z-index: 2;
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Garamond', 'Times New Roman', serif;
+  font-style: normal;
   font-size: clamp(2rem, 7vw, 4.5rem);
   letter-spacing: 0.35em;
   padding-left: 0.35em;
@@ -196,7 +226,8 @@ body::after {
 .overlay.visible { display: flex; opacity: 1; }
 
 .overlay .overlay-title {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Garamond', 'Times New Roman', serif;
+  font-style: normal;
   font-size: clamp(1.6rem, 6vw, 3.2rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -227,7 +258,8 @@ body::after {
 }
 
 #gameMenuChapter {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Garamond', 'Times New Roman', serif;
+  font-style: normal;
   font-size: clamp(1.6rem, 6vw, 3.2rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -238,7 +270,8 @@ body::after {
 }
 
 #gameMenuSub {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Garamond', 'Times New Roman', serif;
+  font-style: normal;
   font-size: clamp(1.1rem, 3.5vw, 1.8rem);
   letter-spacing: 0.15em;
   color: #8a7d6b;
@@ -257,7 +290,8 @@ body::after {
   background: transparent;
   border: none;
   color: #8a7d6b;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Garamond', 'Times New Roman', serif;
+  font-style: normal;
   font-size: 1.05rem;
   letter-spacing: 0.1em;
   text-align: center;
@@ -282,6 +316,7 @@ body::after {
   text-transform: uppercase;
   color: #5a4a3a;
   font-family: 'Courier New', monospace;
+  font-style: normal;
   min-height: 1.2em;
   text-align: center;
 }
@@ -299,6 +334,7 @@ body::after {
   background: rgba(10, 10, 12, 0.9);
   color: #8a7d6b;
   font-family: 'Courier New', monospace;
+  font-style: normal;
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   padding: 0.6rem 1rem;
@@ -370,6 +406,7 @@ body::after {
   background: #030304;
   color: #8a7d6b;
   font-family: 'Courier New', monospace;
+  font-style: normal;
   font-size: 0.9rem;
   letter-spacing: 0.15em;
   text-align: center;
@@ -384,6 +421,7 @@ body::after {
   border: 1px solid #2a2018;
   color: #8a7d6b;
   font-family: 'Courier New', monospace;
+  font-style: normal;
   font-size: 0.85rem;
   letter-spacing: 0.1em;
   padding: 0.6rem 1.2rem;
@@ -406,10 +444,11 @@ body::after {
 #text .divider {
   display: block;
   text-align: center;
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Garamond', 'Times New Roman', serif;
+  font-style: normal;
   font-size: 1.6rem;
   letter-spacing: 0.6em;
-  padding-left: 0.6em; /* компенсация letter-spacing */
+  padding-left: 0.6em;
   color: #6b5540;
   text-shadow: 0 0 18px rgba(107,85,64,0.25);
   margin: 1.5rem 0;
