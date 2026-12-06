@@ -7,11 +7,6 @@
 
   // --- Обёртка мыслей: только части в кавычках, автор — обычный текст ---
   function wrapThoughts(html) {
-    // Разбиваем содержимое кавычек по длинному тире «—»
-    // 1 часть  -> вся мысль
-    // 2 части  -> первая мысль, вторая автор
-    // 3 части  -> первая и третья мысли, средняя автор
-    // >3       -> первая и последняя мысли, средние автор
     function processQuoted(inner) {
       const parts = inner.split(/\s*—\s*/);
       if (parts.length === 1) {
@@ -26,12 +21,10 @@
       return wrapped.join(' — ');
     }
 
-    // «...» (русские кавычки-ёлочки)
     html = html.replace(/«([^»]+)»/g, function (m, inner) {
       return '«' + processQuoted(inner) + '»';
     });
 
-    // "..." (прямые кавычки)
     html = html.replace(/"([^"]+)"/g, function (m, inner) {
       return '"' + processQuoted(inner) + '"';
     });
