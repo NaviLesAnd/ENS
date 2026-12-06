@@ -5,6 +5,43 @@
 (function (global) {
   'use strict';
 
+  // --- Обёртка мыслей (только части, не авторский текст) ---
+  function wrapThoughts(html) {
+    // Обрабатываем содержимое кавычек: разбиваем по длинному тире "—"
+    // Правило: если частей 1 — вся мысль;
+    //          если 2 — первая мысль, вторая автор (для «мысль — автор»);
+    //          если 3 — первая и третья мысли, средняя автор.
+    //          если больше 3 — первая и последняя мысли, средние автор.
+    // (Если по вашей схеме автор всегда в середине — это правило подходит.)
+
+    function processQuoted(inner) {
+      const parts = inner.split(/\s*—\s*/);
+      if (parts.length === 1) {
+        return '<span class="thought">' + parts[0] + '</span>';
+      }
+      // Обёртываем первую и последнюю части, средние оставляем как есть
+      const wrapped = parts.map(function (part, idx) {
+        if (idx === 0 || idx === parts.length - 1) {
+          return '<span class="thought">' + part + '</span>';
+        }
+        return part;
+      });
+      return wrapped.join(' — ');
+    }
+
+    // «...»
+    html = html.replace(/«([^»]+)»/g, function (m, inner) {
+      return '«' + processQuoted(inner) + '»';
+    });
+
+    // "..."
+    html = html.replace(/"([^"]+)"/g, function (m, inner) {
+      return '"' + processQuoted(inner) + '"';
+    });
+
+    return html;
+  }
+
   // --- Парсинг Markdown-строки в массив шагов ---
   function parse(md) {
     const lines = md.split('\n');
@@ -30,8 +67,8 @@
             .replace(/^####\s+(.+)$/gm, '<strong>$1</strong>')
             .replace(/^\*\*(.+)\*\*$/gm, '<strong>$1</strong>');
           html = html.replace(/^#+\s*/gm, '');
-          // Убираем экранирование звёздочек, если осталось
           html = html.replace(/\\\*/g, '*');
+          html = wrapThoughts(html);
           result.push({
             type: 'text',
             html: html,
@@ -100,16 +137,13 @@
         continue;
       }
 
-      // Обработка ### ... (и разделитель ***, и обычные подзаголовки)
       const subHeadingMatch = trimmed.match(subHeadingRe);
       if (subHeadingMatch) {
         flushBuffer();
         const headingText = subHeadingMatch[1].trim();
-        // Убираем экранирование звёздочек
         const cleanHeading = headingText.replace(/\\\*/g, '*');
 
         if (cleanHeading === '***') {
-          // Это разделитель
           result.push({
             type: 'text',
             html: '***',
@@ -119,10 +153,9 @@
             isDivider: true
           });
         } else {
-          // Обычный подзаголовок (### 1878 год, ### 26 ноября и т.п.)
           result.push({
             type: 'text',
-            html: '<strong>' + cleanHeading + '</strong>',
+            html: '<strong>' + wrapThoughts(cleanHeading) + '</strong>',
             section: currentChapter ? 'story' : 'epigraph',
             chapterNumeral: currentChapter ? currentChapter.numeral : null,
             subNum: currentSub ? currentSub.num : null
@@ -138,7 +171,6 @@
     return result;
   }
 
-  // --- Загрузка .md по URL ---
   async function load(url) {
     const response = await fetch(url);
     if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -146,7 +178,6 @@
     return parse(text);
   }
 
-  // --- Парсинг из File (для ручной загрузки, если понадобится) ---
   function parseFile(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
