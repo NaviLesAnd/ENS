@@ -84,7 +84,7 @@ body::after {
 
 #text strong { font-weight: bold; color: #d8cdb8; }
 
-/* === Мысли персонажа (только шрифт Sjz, без курсива) === */
+/* === Мысли персонажа (шрифт Sjz, без курсива) === */
 #text .thought {
   font-family: 'Sjz', 'Garamond', serif;
   font-style: normal;
