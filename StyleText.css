@@ -378,18 +378,6 @@ body::after {
 
 .load-message.hidden { display: none; }
 
-.load-message input[type="file"] {
-  margin-top: 1.5rem;
-  color: #8a7d6b;
-  font-family: 'Courier New', monospace;
-  font-size: 0.85rem;
-  cursor: pointer;
-  background: transparent;
-  border: 1px solid #2a2018;
-  padding: 0.6rem 1rem;
-  border-radius: 2px;
-}
-
 .load-message button {
   margin-top: 1.5rem;
   background: transparent;
@@ -406,4 +394,24 @@ body::after {
 .load-message button:hover {
   color: #c4b89f;
   border-color: #6b5540;
+}
+
+/* === Отдельное отображение разделителя *** === */
+#text.divider-mode {
+  background: transparent;
+  padding: 0;
+  text-align: center;
+}
+
+#text .divider {
+  display: block;
+  text-align: center;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.6em;
+  padding-left: 0.6em; /* компенсация letter-spacing */
+  color: #6b5540;
+  text-shadow: 0 0 18px rgba(107,85,64,0.25);
+  margin: 1.5rem 0;
+  user-select: none;
 }
