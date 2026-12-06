@@ -1,16 +1,7 @@
-/* === Шрифт Garamond (общий) === */
+/* === Шрифт Garamond (единственный шрифт для всего текста) === */
 @font-face {
   font-family: 'Garamond';
   src: url('https://raw.githubusercontent.com/NaviLesAnd/ENS/7ce1bc267293868d0b3d6ef21ee9adf835237f9e/Garamond%20-%20Garamond%20-%20Regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* === Шрифт Sjz (только мысли) === */
-@font-face {
-  font-family: 'Sjz';
-  src: url('https://raw.githubusercontent.com/NaviLesAnd/ENS/7ce1bc267293868d0b3d6ef21ee9adf835237f9e/Sjz.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -84,9 +75,9 @@ body::after {
 
 #text strong { font-weight: bold; color: #d8cdb8; }
 
-/* === Мысли персонажа (шрифт Sjz, без курсива) === */
+/* === Мысли персонажа (шрифт тоже Garamond, без курсива) === */
 #text .thought {
-  font-family: 'Sjz', 'Garamond', serif;
+  font-family: 'Garamond', 'Times New Roman', serif;
   font-style: normal;
   color: #d8cdb8;
 }
@@ -315,7 +306,7 @@ body::after {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #5a4a3a;
-  font-family: 'Courier New', monospace;
+  font-family: 'Garamond', 'Times New Roman', serif;
   font-style: normal;
   min-height: 1.2em;
   text-align: center;
@@ -333,7 +324,7 @@ body::after {
   z-index: 100;
   background: rgba(10, 10, 12, 0.9);
   color: #8a7d6b;
-  font-family: 'Courier New', monospace;
+  font-family: 'Garamond', 'Times New Roman', serif;
   font-style: normal;
   font-size: 0.7rem;
   letter-spacing: 0.1em;
@@ -405,7 +396,7 @@ body::after {
   align-items: center;
   background: #030304;
   color: #8a7d6b;
-  font-family: 'Courier New', monospace;
+  font-family: 'Garamond', 'Times New Roman', serif;
   font-style: normal;
   font-size: 0.9rem;
   letter-spacing: 0.15em;
@@ -420,7 +411,7 @@ body::after {
   background: transparent;
   border: 1px solid #2a2018;
   color: #8a7d6b;
-  font-family: 'Courier New', monospace;
+  font-family: 'Garamond', 'Times New Roman', serif;
   font-style: normal;
   font-size: 0.85rem;
   letter-spacing: 0.1em;
