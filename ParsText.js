@@ -15,7 +15,8 @@
     const chapterRe = /^#\s+([IVXLCDM]+)\s*$/;
     const epigraphRe = /^#\s+ЭПИГРАФ\s*$/i;
     const subRe = /^##\s+(\d+)\s*$/;
-    const dividerRe = /^###\s+\*\*\*\s*$/;
+    // Разделитель: ### *** или ### \*\*\* (с экранированием)
+    const dividerRe = /^###\s+(?:\\?\*){3}\s*$/;
     const subHeadingRe = /^###\s+(.+)$/;
 
     let buffer = [];
@@ -31,6 +32,8 @@
             .replace(/^####\s+(.+)$/gm, '<strong>$1</strong>')
             .replace(/^\*\*(.+)\*\*$/gm, '<strong>$1</strong>');
           html = html.replace(/^#+\s*/gm, '');
+          // Убираем экранирование звёздочек, если осталось
+          html = html.replace(/\\\*/g, '*');
           result.push({
             type: 'text',
             html: html,
@@ -116,9 +119,11 @@
       if (subHeadingMatch) {
         flushBuffer();
         const headingText = subHeadingMatch[1].trim();
+        // Убираем экранирование звёздочек в заголовке, если есть
+        const cleanHeading = headingText.replace(/\\\*/g, '*');
         result.push({
           type: 'text',
-          html: '<strong>' + headingText + '</strong>',
+          html: '<strong>' + cleanHeading + '</strong>',
           section: currentChapter ? 'story' : 'epigraph',
           chapterNumeral: currentChapter ? currentChapter.numeral : null,
           subNum: currentSub ? currentSub.num : null
@@ -141,7 +146,7 @@
     return parse(text);
   }
 
-  // --- Парсинг из File (для ручной загрузки, если понадобится) ---
+  // --- Парсинг из File (для ручной загрузки) ---
   function parseFile(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
