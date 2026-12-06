@@ -15,8 +15,6 @@
     const chapterRe = /^#\s+([IVXLCDM]+)\s*$/;
     const epigraphRe = /^#\s+ЭПИГРАФ\s*$/i;
     const subRe = /^##\s+(\d+)\s*$/;
-    // Разделитель: ### *** или ### \*\*\* (с экранированием)
-    const dividerRe = /^###\s+(?:\\?\*){3}\s*$/;
     const subHeadingRe = /^###\s+(.+)$/;
 
     let buffer = [];
@@ -102,32 +100,34 @@
         continue;
       }
 
-      if (dividerRe.test(trimmed)) {
-        flushBuffer();
-        result.push({
-          type: 'text',
-          html: '***',
-          section: currentChapter ? 'story' : 'epigraph',
-          chapterNumeral: currentChapter ? currentChapter.numeral : null,
-          subNum: currentSub ? currentSub.num : null,
-          isDivider: true
-        });
-        continue;
-      }
-
+      // Обработка ### ... (и разделитель ***, и обычные подзаголовки)
       const subHeadingMatch = trimmed.match(subHeadingRe);
       if (subHeadingMatch) {
         flushBuffer();
         const headingText = subHeadingMatch[1].trim();
-        // Убираем экранирование звёздочек в заголовке, если есть
+        // Убираем экранирование звёздочек
         const cleanHeading = headingText.replace(/\\\*/g, '*');
-        result.push({
-          type: 'text',
-          html: '<strong>' + cleanHeading + '</strong>',
-          section: currentChapter ? 'story' : 'epigraph',
-          chapterNumeral: currentChapter ? currentChapter.numeral : null,
-          subNum: currentSub ? currentSub.num : null
-        });
+
+        if (cleanHeading === '***') {
+          // Это разделитель
+          result.push({
+            type: 'text',
+            html: '***',
+            section: currentChapter ? 'story' : 'epigraph',
+            chapterNumeral: currentChapter ? currentChapter.numeral : null,
+            subNum: currentSub ? currentSub.num : null,
+            isDivider: true
+          });
+        } else {
+          // Обычный подзаголовок (### 1878 год, ### 26 ноября и т.п.)
+          result.push({
+            type: 'text',
+            html: '<strong>' + cleanHeading + '</strong>',
+            section: currentChapter ? 'story' : 'epigraph',
+            chapterNumeral: currentChapter ? currentChapter.numeral : null,
+            subNum: currentSub ? currentSub.num : null
+          });
+        }
         continue;
       }
 
@@ -146,7 +146,7 @@
     return parse(text);
   }
 
-  // --- Парсинг из File (для ручной загрузки) ---
+  // --- Парсинг из File (для ручной загрузки, если понадобится) ---
   function parseFile(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
