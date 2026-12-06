@@ -5,30 +5,9 @@
 (function (global) {
   'use strict';
 
-  // --- Обёртка мыслей: только части в кавычках, автор — обычный текст ---
+  // --- Мысли и диалоги не оборачиваются ни в какие классы ---
+  // Функция оставлена как заглушка, чтобы не менять остальной код.
   function wrapThoughts(html) {
-    function processQuoted(inner) {
-      const parts = inner.split(/\s*—\s*/);
-      if (parts.length === 1) {
-        return '<span class="thought">' + parts[0] + '</span>';
-      }
-      const wrapped = parts.map(function (part, idx) {
-        if (idx === 0 || idx === parts.length - 1) {
-          return '<span class="thought">' + part + '</span>';
-        }
-        return part;
-      });
-      return wrapped.join(' — ');
-    }
-
-    html = html.replace(/«([^»]+)»/g, function (m, inner) {
-      return '«' + processQuoted(inner) + '»';
-    });
-
-    html = html.replace(/"([^"]+)"/g, function (m, inner) {
-      return '"' + processQuoted(inner) + '"';
-    });
-
     return html;
   }
 
