@@ -75,13 +75,6 @@ body::after {
 
 #text strong { font-weight: bold; color: #d8cdb8; }
 
-/* === Мысли персонажа (шрифт тоже Garamond, без курсива) === */
-#text .thought {
-  font-family: 'Garamond', 'Times New Roman', serif;
-  font-style: normal;
-  color: #d8cdb8;
-}
-
 #menuBtn {
   position: fixed;
   top: 0;
