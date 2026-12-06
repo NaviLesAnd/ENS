@@ -141,7 +141,7 @@
     return parse(text);
   }
 
-  // --- Парсинг из File (для ручной загрузки) ---
+  // --- Парсинг из File (для ручной загрузки, если понадобится) ---
   function parseFile(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
