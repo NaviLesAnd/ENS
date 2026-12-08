@@ -1,0 +1,23 @@
+name: Purge jsDelivr Cache
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'StyleText.css'
+      - 'ParsText.js'
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge CSS and JS from jsDelivr
+        run: |
+          echo "Purging StyleText.css..."
+          curl -sL --retry 3 "https://purge.jsdelivr.net/gh/NaviLesAnd/ENS@main/StyleText.css"
+          echo ""
+          echo "Purging ParsText.js..."
+          curl -sL --retry 3 "https://purge.jsdelivr.net/gh/NaviLesAnd/ENS@main/ParsText.js"
+          echo ""
+          echo "Done."
