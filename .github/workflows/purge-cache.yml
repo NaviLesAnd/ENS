@@ -7,6 +7,7 @@ on:
     paths:
       - 'StyleText.css'
       - 'ParsText.js'
+      - 'ENS text TEST.md'
 
 jobs:
   purge:
@@ -19,5 +20,8 @@ jobs:
           echo ""
           echo "Purging ParsText.js..."
           curl -sL --retry 3 "https://purge.jsdelivr.net/gh/NaviLesAnd/ENS@main/ParsText.js"
+          echo ""
+          echo "ENS text TEST.md..."
+          curl -sL --retry 3 "https://purge.jsdelivr.net/gh/NaviLesAnd/ENS@main/ENS%20text%20TEST.md"
           echo ""
           echo "Done."
