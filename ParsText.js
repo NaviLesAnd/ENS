@@ -5,9 +5,19 @@
 (function (global) {
   'use strict';
 
-  // --- Мысли и диалоги не оборачиваются ни в какие классы ---
-  // Функция оставлена как заглушка, чтобы не менять остальной код.
+  // --- Обёртка мыслей и диалогов в отдельные классы ---
+  // Мысли: «...» и "..." → <span class="thought">...</span>
+  // Диалоги: строки, начинающиеся с длинного тире "—" → <span class="dialogue">...</span>
   function wrapThoughts(html) {
+    // 1. Мысли в «...»
+    html = html.replace(/«([^»]+)»/g, '«<span class="thought">$1</span>»');
+    // 2. Мысли в "..."
+    html = html.replace(/"([^"]+)"/g, '"<span class="thought">$1</span>"');
+    // 3. Диалоги: строки, начинающиеся с "— " (длинное тире + пробел)
+    //    Оборачиваем всю строку до конца строки (но не захватывая перевод строки)
+    html = html.replace(/(^|\n)\s*—\s*([^\n]+)/g, function (m, prefix, text) {
+      return prefix + '<span class="dialogue">— ' + text + '</span>';
+    });
     return html;
   }
 
