@@ -1,4 +1,8 @@
-/* === Шрифт Garamond (единственный шрифт для всего текста) === */
+/* ============================================================
+   ШРИФТЫ — У КАЖДОГО КЛАССА ОТДЕЛЬНАЯ ССЫЛКА ДЛЯ ЗАМЕНЫ
+   ============================================================ */
+
+/* --- 1. ОСНОВНОЙ ШРИФТ (авторский текст, заголовки, кнопки) --- */
 @font-face {
   font-family: 'Garamond';
   src: url('https://raw.githubusercontent.com/NaviLesAnd/ENS/7ce1bc267293868d0b3d6ef21ee9adf835237f9e/Garamond%20-%20Garamond%20-%20Regular.ttf') format('truetype');
@@ -6,6 +10,28 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* --- 2. ШРИФТ ДИАЛОГОВ (замените src на свой) --- */
+@font-face {
+  font-family: 'DialogueFont';
+  src: url('https://raw.githubusercontent.com/NaviLesAnd/ENS/7ce1bc267293868d0b3d6ef21ee9adf835237f9e/Garamond%20-%20Garamond%20-%20Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 3. ШРИФТ МЫСЛЕЙ (замените src на свой) --- */
+@font-face {
+  font-family: 'ThoughtFont';
+  src: url('https://raw.githubusercontent.com/NaviLesAnd/ENS/7ce1bc267293868d0b3d6ef21ee9adf835237f9e/Sjz.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================
+   БАЗОВЫЕ СТИЛИ
+   ============================================================ */
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { height: 100%; }
@@ -44,6 +70,10 @@ body::after {
   opacity: 0.5;
 }
 
+/* ============================================================
+   ТЕКСТОВОЕ ПОЛЕ
+   ============================================================ */
+
 .scene {
   position: relative;
   z-index: 4;
@@ -75,6 +105,52 @@ body::after {
 
 #text strong { font-weight: bold; color: #d8cdb8; }
 
+/* ============================================================
+   ДИАЛОГИ (строки, начинающиеся с "—")
+   ============================================================ */
+#text .dialogue {
+  font-family: 'DialogueFont', 'Garamond', serif;
+  font-style: normal;
+  color: #d8cdb8;
+  display: inline;
+}
+
+/* ============================================================
+   МЫСЛИ (в кавычках «...» / "...")
+   ============================================================ */
+#text .thought {
+  font-family: 'ThoughtFont', 'Garamond', serif;
+  font-style: normal;
+  color: #d8cdb8;
+  display: inline;
+}
+
+/* ============================================================
+   РАЗДЕЛИТЕЛЬ ***
+   ============================================================ */
+#text.divider-mode {
+  background: transparent;
+  padding: 0;
+  text-align: center;
+}
+
+#text .divider {
+  display: block;
+  text-align: center;
+  font-family: 'Garamond', 'Times New Roman', serif;
+  font-style: normal;
+  font-size: 1.6rem;
+  letter-spacing: 0.6em;
+  padding-left: 0.6em;
+  color: #6b5540;
+  text-shadow: 0 0 18px rgba(107,85,64,0.25);
+  margin: 1.5rem 0;
+  user-select: none;
+}
+
+/* ============================================================
+   КНОПКА МЕНЮ (верхний левый угол)
+   ============================================================ */
 #menuBtn {
   position: fixed;
   top: 0;
@@ -113,6 +189,9 @@ body::after {
   background: #c4b89f;
 }
 
+/* ============================================================
+   ТИТУЛЬНЫЕ ЭКРАНЫ (главы, подглавы, эпиграф)
+   ============================================================ */
 .title-screen {
   position: fixed;
   inset: 0;
@@ -181,6 +260,9 @@ body::after {
   font-size: clamp(1.6rem, 5.5vw, 3.6rem);
 }
 
+/* ============================================================
+   ПРОГРЕСС-БАР
+   ============================================================ */
 .progress {
   position: fixed;
   bottom: 0;
@@ -193,6 +275,9 @@ body::after {
   width: 0;
 }
 
+/* ============================================================
+   ОВЕРЛЕИ (главное и игровое меню)
+   ============================================================ */
 .overlay {
   position: fixed;
   inset: 0;
@@ -305,11 +390,17 @@ body::after {
   text-align: center;
 }
 
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
 @media (max-width: 600px) {
   .scene { padding: 2rem 1.4rem; }
   #text { font-size: 1rem; line-height: 1.8; }
 }
 
+/* ============================================================
+   ПОДСКАЗКА ЗВУКА
+   ============================================================ */
 .audio-hint {
   position: fixed;
   bottom: 20px;
@@ -334,6 +425,9 @@ body::after {
   border-color: #6b5540;
 }
 
+/* ============================================================
+   ЧЁРНЫЙ ЭКРАН И ОБЛОЖКА
+   ============================================================ */
 .black-screen {
   position: fixed;
   inset: 0;
@@ -379,6 +473,9 @@ body::after {
   pointer-events: none;
 }
 
+/* ============================================================
+   СООБЩЕНИЕ О ЗАГРУЗКЕ
+   ============================================================ */
 .load-message {
   position: fixed;
   inset: 0;
@@ -416,25 +513,4 @@ body::after {
 .load-message button:hover {
   color: #c4b89f;
   border-color: #6b5540;
-}
-
-/* === Отдельное отображение разделителя *** === */
-#text.divider-mode {
-  background: transparent;
-  padding: 0;
-  text-align: center;
-}
-
-#text .divider {
-  display: block;
-  text-align: center;
-  font-family: 'Garamond', 'Times New Roman', serif;
-  font-style: normal;
-  font-size: 1.6rem;
-  letter-spacing: 0.6em;
-  padding-left: 0.6em;
-  color: #6b5540;
-  text-shadow: 0 0 18px rgba(107,85,64,0.25);
-  margin: 1.5rem 0;
-  user-select: none;
 }
