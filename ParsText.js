@@ -1,24 +1,39 @@
-/* ENS Markdown Parser
+/* ENS Markdown Parser (оптимизированная версия)
    Загружает .md по ссылке или из текста, превращает в массив шагов.
-   Экспортирует window.ENSParser = { parse, load, parseFile }.
+   Экспортирует window.ENSParser = { parse, load, parseFile, fixUnclosedTags }.
 */
 (function (global) {
   'use strict';
 
-  // --- Обёртка мыслей и диалогов в отдельные классы ---
-  // Мысли: «...» и "..." → <span class="thought">...</span>
-  // Диалоги: строки, начинающиеся с длинного тире "—" → <span class="dialogue">...</span>
+  // --- Обёртка мыслей и диалогов ---
   function wrapThoughts(html) {
-    // 1. Мысли в «...»
     html = html.replace(/«([^»]+)»/g, '«<span class="thought">$1</span>»');
-    // 2. Мысли в "..."
     html = html.replace(/"([^"]+)"/g, '"<span class="thought">$1</span>"');
-    // 3. Диалоги: строки, начинающиеся с "— " (длинное тире + пробел)
-    //    Оборачиваем всю строку до конца строки (но не захватывая перевод строки)
     html = html.replace(/(^|\n)\s*—\s*([^\n]+)/g, function (m, prefix, text) {
       return prefix + '<span class="dialogue">— ' + text + '</span>';
     });
     return html;
+  }
+
+  // --- Утилита: закрыть незакрытые теги (используется нарезкой в HTML) ---
+  function fixUnclosedTags(html) {
+    const stack = [];
+    const re = /<\/?([a-zA-Z0-9]+)[^>]*>/g;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      const full = m[0];
+      const name = m[1].toLowerCase();
+      if (full.startsWith('</')) {
+        if (stack.length && stack[stack.length - 1] === name) stack.pop();
+      } else if (!full.endsWith('/>')) {
+        stack.push(name);
+      }
+    }
+    let out = html;
+    for (let i = stack.length - 1; i >= 0; i--) {
+      out += '</' + stack[i] + '>';
+    }
+    return out;
   }
 
   // --- Парсинг Markdown-строки в массив шагов ---
@@ -172,5 +187,5 @@
     });
   }
 
-  global.ENSParser = { parse, load, parseFile };
+  global.ENSParser = { parse, load, parseFile, fixUnclosedTags };
 })(window);
