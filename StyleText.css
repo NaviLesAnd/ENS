@@ -1,0 +1,104 @@
+/* ============================================================
+   ШРИФТЫ — У КАЖДОГО КЛАССА ОТДЕЛЬНАЯ ССЫЛКА ДЛЯ ЗАМЕНЫ
+   ============================================================ */
+
+/* --- 1. ОСНОВНОЙ ШРИФТ (авторский текст, заголовки, кнопки) --- */
+@font-face {
+  font-family: 'Garamond';
+  src: url('https://raw.githubusercontent.com/NaviLesAnd/ENS/7ce1bc267293868d0b3d6ef21ee9adf835237f9e/Garamond%20-%20Garamond%20-%20Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 2. ШРИФТ ДИАЛОГОВ (замените src на свой) --- */
+@font-face {
+  font-family: 'DialogueFont';
+  src: url('https://raw.githubusercontent.com/NaviLesAnd/ENS/7ce1bc267293868d0b3d6ef21ee9adf835237f9e/Garamond%20-%20Garamond%20-%20Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 3. ШРИФТ МЫСЛЕЙ (Sjz.otf) --- */
+@font-face {
+  font-family: 'ThoughtFont';
+  src: url('https://raw.githubusercontent.com/NaviLesAnd/ENS/a43fa2596266127c1d46f2ae97571f59b39b6124/Sjz.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================
+   БАЗОВЫЕ СТИЛИ
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  background: #0a0a0c;
+  color: #b8b3ab;
+  font-family: 'Garamond', 'Times New Roman', serif;
+  font-style: normal;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, rgba(20,18,24,0) 0%, rgba(5,5,8,0.85) 70%, #030304 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   ТЕКСТОВОЕ ПОЛЕ
+   ============================================================ */
+
+.scene {
+  position: relative;
+  z-index: 4;
+  max-width: 720px;
+  width: 90%;
+  padding: 3rem 2.5rem;
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#text {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  text-align: justify;
+  color: #c4beb4;
+  text-shadow: 0 0 18px rgba(140,120,90,0.08);
+  transition: opacity 0.175s ease;
+  background: rgba(10,10,12,0.55);
+  padding: 1.2rem 1.4rem;
+  border-radius: 4px;
+  font-family: 'Garamond', 'Times New Roman', serif;
+  font-style: normal;
+}
+
+#text.fade-out { opacity: 0; }
+#text.fade-in { opacity: 1; }
