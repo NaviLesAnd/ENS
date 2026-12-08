@@ -23,7 +23,7 @@
 /* --- 3. ШРИФТ МЫСЛЕЙ (замените src на свой) --- */
 @font-face {
   font-family: 'ThoughtFont';
-  src: url('https://raw.githubusercontent.com/NaviLesAnd/ENS/7ce1bc267293868d0b3d6ef21ee9adf835237f9e/Sjz.otf') format('opentype');
+  src: url('https://raw.githubusercontent.com/NaviLesAnd/ENS/7ce1bc267293868d0b3d6ef21ee9adf835237f9e/Garamond%20-%20Garamond%20-%20Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
